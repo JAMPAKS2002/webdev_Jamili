@@ -1,0 +1,237 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header, .top-bar {
+  display: none;  /* mawala gyud */
+}
+
+/* Background setup */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("Sukuna.jpg") no-repeat center center/cover;
+  overflow: hidden;
+}
+
+/* Dark overlay for readability */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+/* Login Container */
+.login-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Login Card */
+.login-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 50px 40px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(157, 78, 221, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  animation: fadeIn 1s ease-in-out;
+}
+
+
+
+/* Avatar */
+.avatar {
+  width: 90px;
+  height: 90px;
+  margin: -80px auto 25px;
+  background: linear-gradient(135deg, #9d4edd, #5a189a);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 15px rgba(157, 78, 221, 0.7);
+}
+
+.avatar img {
+  width: 45px;
+  filter: invert(1);
+}
+
+/* Input fields */
+.input-box {
+  position: relative;
+  margin: 20px 0;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px 45px 12px 35px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  outline: none;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  /* bright neon purple */
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+
+
+.input-box input:focus {
+  border: 1px solid #9d4edd;
+  box-shadow: 0 0 10px rgba(157, 78, 221, 0.7);
+  
+  /* Input fields */
+.input-box input {
+  width: 100%;
+  padding: 12px 45px 12px 35px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  outline: none;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff; /* keep text white for readability */
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+/* When input is focused */
+.input-box input:focus {
+  border: 1px solid #9d4edd; /* purple border */
+  box-shadow: 0 0 10px rgba(157, 78, 221, 0.7); /* purple glow */
+}
+
+/* Placeholder color */
+.input-box input::placeholder {
+  color: #bbb;
+}
+
+}
+
+.input-box input::placeholder {
+  color: #bbb;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 18px;
+}
+
+/* Options (remember me + forgot) */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #ddd;
+  margin: 15px 0 25px;
+}
+
+.options a {
+  color: #aaa;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.options a:hover {
+  color: #fff;
+}
+
+/* Button */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #9d4edd, #5a189a);
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+  text-transform: uppercase;
+  box-shadow: 0 0 15px rgba(157, 78, 221, 0.6);
+}
+
+.login-btn:hover {
+  background: linear-gradient(90deg, #5a189a, #9d4edd);
+  box-shadow: 0 0 20px rgba(157, 78, 221, 0.9);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .login-card {
+    padding: 35px 25px;
+  }
+  .avatar {
+    width: 70px;
+    height: 70px;
+  }
+  .avatar img {
+    width: 35px;
+  }
+}  /* <-- FIX: closed media query */
+
+/* Fullscreen Sukuna Shrine Intro */
+#shrine {
+  position: fixed;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  background: black url("malevolent-shrine-jujutsu-kaisen.gif") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;  /* on top of login */
+  animation: shrineFlash 3s ease-in-out;
+}
+
+#shrine h1 {
+  color: #ff004f;
+  font-size: 2.5rem;
+  text-shadow: 0 0 20px #ff004f, 0 0 50px #ff004f;
+  animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+  from { text-shadow: 0 0 10px #ff004f, 0 0 30px #ff004f; }
+  to   { text-shadow: 0 0 30px #ff004f, 0 0 80px #ff004f; }
+}
